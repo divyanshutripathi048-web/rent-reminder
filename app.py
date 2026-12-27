@@ -5,6 +5,7 @@ from flask import Flask, request, redirect, session, render_template_string, abo
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 PASSWORD = os.environ.get("APP_PASSWORD", "papa123")  # ise badlo
+DB = os.environ.get("DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rent.db"))
 
 def db():
     if "db" not in g:
